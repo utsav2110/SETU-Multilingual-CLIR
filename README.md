@@ -159,7 +159,7 @@ The saved Qdrant latency experiment reports approximately **114 ms** for dense r
 
 ### 🔬 Qualitative Evaluation
 
-The supplied result contains 13 cases covering English and Indic language retrieval, insufficient evidence responses, reformulation, Romanized Gujarati, code mixed technical questions, conversational follow ups and multi part explanations. You can view the complete collection of examples in the [PDF](./Results.pdf).
+The supplied result contains 13 cases covering English and Indic language retrieval, insufficient evidence responses, reformulation, Romanized Gujarati, code mixed technical questions, conversational follow ups and multi part explanations. You can view the complete collection of examples in the [PDF](https://drive.google.com/file/d/1zSrT_B9mTTppmw7-zXvXnCWNRzHF2Y5i/view?usp=sharing).
 
 
 
@@ -215,7 +215,7 @@ CLIR_Project/
 └── README.md
 ```
 
-Large datasets, saved vectors, runs, adapters, metrics and the Qdrant snapshot are managed separately in the notebook's Google Drive project directory (`clir-hindi/artifacts/`). They are not bundled in the source code ZIP. You can access these files through the [Google Drive Project Folder](https://drive.google.com/drive/folders/1PUr9VFKebxXqMPUqm1wy3SLQHSaubfNm?usp=sharing) 
+Large datasets, saved vectors, runs, adapters, metrics and the Qdrant snapshot are managed separately in the notebook's Google Drive project directory (`clir-hindi/artifacts/`). They are not bundled in the source code ZIP.
 
 ## 🚀 Getting Started
 
