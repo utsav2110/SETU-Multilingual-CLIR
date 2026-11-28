@@ -1,0 +1,400 @@
+<!-- This file defines the SETU web chat page structure. -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#181a17" />
+    <meta
+      name="description"
+      content="SETU — ask in your language, retrieve Hindi passages, and explore grounded answers with transparent sources."
+    />
+    <title>SETU — Ask across languages</title>
+    <link rel="icon" href="/static/favicon.svg" type="image/svg+xml" />
+    <link
+      rel="icon"
+      href="/static/favicon-64.png"
+      type="image/png"
+      sizes="64x64"
+    />
+    <link rel="apple-touch-icon" href="/static/apple-touch-icon.png" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("setu.theme");
+          var preferred = window.matchMedia("(prefers-color-scheme: light)")
+            .matches
+            ? "light"
+            : "dark";
+          document.documentElement.dataset.theme =
+            saved === "light" || saved === "dark" ? saved : preferred;
+        } catch (e) {
+          document.documentElement.dataset.theme = "dark";
+        }
+      })();
+    </script>
+    <link rel="stylesheet" href="/static/styles.css?v=5.5" />
+  </head>
+
+  <body>
+    <div class="app-shell">
+      <header class="site-header">
+        <a class="brand" href="/" aria-label="SETU home">
+          <span class="brand-symbol" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none" width="30" height="30">
+              <path
+                d="M7 24c2-10 8-16 13-16s11 6 13 16M7 24h26M13 24v7m14-7v7"
+                stroke="currentColor"
+                stroke-width="2.4"
+                stroke-linecap="round"
+              />
+              <circle cx="20" cy="15" r="2.4" fill="currentColor" />
+            </svg>
+          </span>
+          <span class="brand-wording"
+            ><strong>setu<span class="brand-period">.</span></strong
+            ><small>Bridge to knowledge</small></span
+          >
+        </a>
+        <div class="header-actions">
+          <button
+            id="theme-toggle"
+            class="header-button theme-button"
+            type="button"
+            aria-label="Switch color theme"
+            title="Switch color theme"
+          >
+            <svg
+              class="theme-svg"
+              viewBox="0 0 24 24"
+              width="18"
+              height="18"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path
+                class="moon-shape"
+                d="M20.5 14.4A8.5 8.5 0 0 1 9.6 3.5 8.5 8.5 0 1 0 20.5 14.4Z"
+              />
+              <g class="sun-shape">
+                <circle cx="12" cy="12" r="4" />
+                <path
+                  d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"
+                />
+              </g>
+            </svg>
+            <span id="theme-label">Theme</span>
+          </button>
+          <button
+            id="reset"
+            class="header-button new-chat-button"
+            type="button"
+            title="Start a new chat"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              width="17"
+              height="17"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.9"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <path d="M12 5v14M5 12h14" />
+            </svg>
+            <span>New chat</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="chat-stage">
+        <section
+          id="messages"
+          class="conversation"
+          role="log"
+          aria-label="Conversation"
+          aria-live="polite"
+          aria-relevant="additions text"
+        >
+          <div id="welcome" class="welcome">
+            <div class="hero-seal" aria-hidden="true">
+              <span class="seal-sanskrit">अ</span
+              ><span class="seal-bridge">↔</span
+              ><span class="seal-english">A</span>
+            </div>
+            <p class="eyebrow">
+              <span class="eyebrow-line"></span> CROSS-LINGUAL KNOWLEDGE
+              <span class="eyebrow-line"></span>
+            </p>
+            <h1>Curiosity has <span class="hero-accent">no language.</span></h1>
+            <p class="hero-description">
+              Ask a question in your own language. Discover relevant Hindi
+              passages, a clear answer, and the evidence behind it.
+            </p>
+            <div class="language-row" aria-label="Supported languages">
+              <span>हिन्दी</span><span>English</span><span>ગુજરાતી</span
+              ><span>বাংলা</span><span>ಕನ್ನಡ</span>
+            </div>
+            <div class="samples-heading">
+              <span>START WITH A QUESTION</span
+              ><span class="samples-line" aria-hidden="true"></span>
+            </div>
+            <div class="suggestion-grid">
+              <button
+                class="sample-card"
+                type="button"
+                data-query="नियमित व्यायाम के क्या फायदे हैं?"
+              >
+                <span class="sample-top"
+                  ><span class="sample-language">हिन्दी</span
+                  ><span class="sample-arrow" aria-hidden="true">↗</span></span
+                ><span class="sample-question"
+                  >नियमित व्यायाम के क्या फायदे हैं?</span
+                >
+              </button>
+              <button
+                class="sample-card"
+                type="button"
+                data-query="Why is sleep important for our health?"
+              >
+                <span class="sample-top"
+                  ><span class="sample-language">English</span
+                  ><span class="sample-arrow" aria-hidden="true">↗</span></span
+                ><span class="sample-question"
+                  >Why is sleep important for our health?</span
+                >
+              </button>
+              <button
+                class="sample-card"
+                type="button"
+                data-query="સૌર ઊર્જા કેવી રીતે કામ કરે છે?"
+              >
+                <span class="sample-top"
+                  ><span class="sample-language">ગુજરાતી</span
+                  ><span class="sample-arrow" aria-hidden="true">↗</span></span
+                ><span class="sample-question"
+                  >સૌર ઊર્જા કેવી રીતે કામ કરે છે?</span
+                >
+              </button>
+              <button
+                class="sample-card"
+                type="button"
+                data-query="পানি সংরক্ষণ কেন গুরুত্বপূর্ণ?"
+              >
+                <span class="sample-top"
+                  ><span class="sample-language">বাংলা</span
+                  ><span class="sample-arrow" aria-hidden="true">↗</span></span
+                ><span class="sample-question"
+                  >পানি সংরক্ষণ কেন গুরুত্বপূর্ণ?</span
+                >
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <div class="composer-area">
+          <form id="chat-form" class="composer" autocomplete="off">
+            <label class="sr-only" for="prompt">Your question</label>
+            <textarea
+              id="prompt"
+              name="prompt"
+              rows="1"
+              maxlength="1500"
+              spellcheck="true"
+              placeholder="Ask anything in Hindi, English, Gujarati, Bengali or Kannada…"
+              aria-label="Your question"
+            ></textarea>
+            <div class="composer-actions">
+              <div class="voice-language-picker" id="voice-picker">
+                <label class="sr-only" for="speech-lang"
+                  >Speech recognition language</label
+                >
+                <select
+                  id="speech-lang"
+                  class="voice-native-select"
+                  tabindex="-1"
+                  aria-hidden="true"
+                >
+                  <option value="en-IN">English</option>
+                  <option value="hi-IN">Hindi</option>
+                  <option value="gu-IN">Gujarati</option>
+                  <option value="bn-IN">Bengali</option>
+                  <option value="kn-IN">Kannada</option>
+                </select>
+                <button
+                  id="voice-lang-button"
+                  class="voice-selector"
+                  type="button"
+                  aria-label="Choose speech input language"
+                  aria-haspopup="listbox"
+                  aria-controls="voice-lang-menu"
+                  aria-expanded="false"
+                  title="Choose speech recognition language"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    width="17"
+                    height="17"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <circle cx="12" cy="12" r="9" />
+                    <path
+                      d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"
+                    />
+                  </svg>
+                  <span id="voice-lang-label">English</span>
+                  <svg
+                    class="voice-chevron"
+                    viewBox="0 0 20 20"
+                    width="14"
+                    height="14"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    aria-hidden="true"
+                  >
+                    <path d="m5 8 5 5 5-5" />
+                  </svg>
+                </button>
+                <div
+                  class="voice-menu"
+                  id="voice-lang-menu"
+                  role="listbox"
+                  aria-label="Speech input language"
+                  hidden
+                >
+                  <div class="voice-menu-title">SPEAK YOUR QUESTION IN</div>
+                  <button
+                    type="button"
+                    role="option"
+                    data-lang="en-IN"
+                    aria-selected="true"
+                  >
+                    <span class="voice-option-symbol">EN</span
+                    ><span>English<small>English · India</small></span
+                    ><span class="voice-tick" aria-hidden="true">✓</span>
+                  </button>
+                  <button
+                    type="button"
+                    role="option"
+                    data-lang="hi-IN"
+                    aria-selected="false"
+                  >
+                    <span class="voice-option-symbol">हि</span
+                    ><span>हिन्दी<small>Hindi</small></span
+                    ><span class="voice-tick" aria-hidden="true">✓</span>
+                  </button>
+                  <button
+                    type="button"
+                    role="option"
+                    data-lang="gu-IN"
+                    aria-selected="false"
+                  >
+                    <span class="voice-option-symbol">ગુ</span
+                    ><span>ગુજરાતી<small>Gujarati</small></span
+                    ><span class="voice-tick" aria-hidden="true">✓</span>
+                  </button>
+                  <button
+                    type="button"
+                    role="option"
+                    data-lang="bn-IN"
+                    aria-selected="false"
+                  >
+                    <span class="voice-option-symbol">বা</span
+                    ><span>বাংলা<small>Bengali</small></span
+                    ><span class="voice-tick" aria-hidden="true">✓</span>
+                  </button>
+                  <button
+                    type="button"
+                    role="option"
+                    data-lang="kn-IN"
+                    aria-selected="false"
+                  >
+                    <span class="voice-option-symbol">ಕ</span
+                    ><span>ಕನ್ನಡ<small>Kannada</small></span
+                    ><span class="voice-tick" aria-hidden="true">✓</span>
+                  </button>
+                </div>
+              </div>
+              <button
+                id="mic"
+                class="mic-button"
+                type="button"
+                aria-label="Start voice question"
+                title="Speak a question"
+                aria-pressed="false"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  width="21"
+                  height="21"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.9"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <rect x="9" y="3" width="6" height="12" rx="3" />
+                  <path d="M5 11a7 7 0 0 0 14 0M12 18v3m-4 0h8" />
+                </svg>
+                <span class="sr-only">Microphone</span>
+              </button>
+              <button
+                id="submit"
+                class="send-button"
+                type="submit"
+                aria-label="Send message"
+                title="Send message"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  width="21"
+                  height="21"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.9"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M5 12h14m-6-6 6 6-6 6" />
+                </svg>
+              </button>
+            </div>
+          </form>
+          <div
+            class="voice-help"
+            id="voice-help"
+            role="status"
+            aria-live="polite"
+          >
+            Choose a spoken language, tap the microphone, then review and send
+            your question.
+          </div>
+          <p class="footer-note">
+            Based on retrieved Hindi passages
+            <span aria-hidden="true">·</span> Check the original source for
+            important claims.
+          </p>
+        </div>
+      </main>
+    </div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="/static/app.js?v=5.5" defer></script>
+  </body>
+</html>

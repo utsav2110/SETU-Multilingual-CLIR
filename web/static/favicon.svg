@@ -1,0 +1,6 @@
+<!-- This file defines the scalable SETU favicon icon. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="17" fill="#282922"/>
+  <path d="M11 39C14 25 22 18 32 18S50 25 53 39M11 39h42M20 39v11M44 39v11" stroke="#EEB789" stroke-width="4.3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <circle cx="32" cy="28" r="4.2" fill="#CBD4AF"/>
+</svg>
